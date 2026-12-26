@@ -14,7 +14,8 @@ and an interaction energy w_pq for every pair of sites that bind different ligan
 interact. All energies are nonzero complex numbers, written multiplicatively. The binding polynomial sums over all
 sets I and J of filled sites:
 
-    P(X, Y) = Σ_I Σ_J  ∏_{p∈I} g_p · ∏_{q∈J} h_q · ∏_{p∈I, q∈J} w_pq · X^|I| Y^|J|
+    P(X, Y) = Σ_I Σ_J  ∏_{p∈I} g_p · ∏_{q∈J} h_q
+                       · ∏_{p∈I, q∈J} w_pq · X^|I| Y^|J|
             = Σ_ij a_ij X^i Y^j
 
 Renumbering the sites does not change P. Let N(n, 3) be the number of decoupled molecules, up to renumbering, that
@@ -33,10 +34,11 @@ were known and serve as controls.
 ### Step 1: one order is enough
 
 For a molecule define *row values* u_p = g_p w_p1 w_p2 w_p3 and *column values* v_q = h_q w_1q ⋯ w_nq. The part
-of P in which all sites of one ligand are filled is a product:
+of P in which all sites of the second ligand are filled (Y³) is a product, and so is the part in which all sites of the
+first ligand are filled (Xⁿ):
 
-    all sites of the second ligand filled, coefficient of Y³:  h₁h₂h₃ ∏_p (1 + u_p X)
-    all sites of the first ligand filled,  coefficient of Xⁿ:  g₁⋯gₙ ∏_q (1 + v_q Y)
+    coefficient of Y³:  h₁h₂h₃ ∏_p (1 + u_p X)
+    coefficient of Xⁿ:  g₁⋯gₙ ∏_q (1 + v_q Y)
 
 Likewise the terms of P without Y are ∏_p (1 + g_p X), and the terms without X are ∏_q (1 + h_q Y). So P fixes the g, the
 h, the u and the v, each up to order. What remains are the 2(n − 1) coefficients a_ij with 1 ≤ i ≤ n − 1 and j = 1, 2.
@@ -98,8 +100,8 @@ Steps 2 and 3 give R(4) = 1128, and the lemma gives N(4, 3) = 24 · 6 · 1128 = 
 
 Python 3.9 or newer, no other packages:
 
-    python verify.py          # the proof for n = 2, 3, 4: about 10 seconds
-    python test_verify.py     # 33 tests, among them damaged data files that must be refused
+    python verify.py         # the proof, about 10 seconds
+    python test_verify.py    # 33 tests, about 10 seconds
 
 The last lines of `verify.py` should be
 
@@ -116,7 +118,7 @@ It confirms all numbers (the hull volumes are floating point, so they are eviden
 |---|---|
 | `verify.py` | the proof: upper and lower bound, whole-number arithmetic |
 | `data_2.json`, `data_3.json`, `data_4.json` | exact parameters, approximate solutions, mixed cells |
-| `test_verify.py` | tests of `verify.py` |
+| `test_verify.py` | 33 tests of `verify.py`, among them damaged data files that must be refused |
 | `verify_other.py` | second check, by different methods |
 
 ## More evidence (the proof does not need it)
